@@ -275,7 +275,7 @@ class Window(
         direction: PaneDirection | None = None,
         full_window_split: bool | None = None,
         zoom: bool | None = None,
-        shell: str | None = None,
+        shell: str| list[str]| None = None,
         size: str | int | None = None,
         environment: dict[str, str] | None = None,
     ) -> Pane:
@@ -294,7 +294,7 @@ class Window(
             Split across full window width or height, rather than active pane.
         zoom : bool, optional
             Expand pane.
-        shell : str, optional
+        shell : str or list, optional
             Execute a command on splitting the window. The pane will close
             when the command exits.
 

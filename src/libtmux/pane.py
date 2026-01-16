@@ -631,7 +631,7 @@ class Pane(
         direction: PaneDirection | None = None,
         full_window_split: bool | None = None,
         zoom: bool | None = None,
-        shell: str | None = None,
+        shell: str | list[str] | None = None,
         size: str | int | None = None,
         environment: dict[str, str] | None = None,
     ) -> Pane:
@@ -652,7 +652,7 @@ class Pane(
             split across full window width or height, rather than active pane.
         zoom: bool, optional
             expand pane
-        shell : str, optional
+        shell : str or list, optional
             execute a command on splitting the window.  The pane will close
             when the command exits.
 
@@ -748,8 +748,10 @@ class Pane(
             for k, v in environment.items():
                 tmux_args += (f"-e{k}={v}",)
 
-        if shell:
+        if type(shell) is str:
             tmux_args += (shell,)
+        if type(shell) is list:
+            tmux_args += tuple(shell)
 
         pane_cmd = self.cmd("split-window", *tmux_args, target=target)
 

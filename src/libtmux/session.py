@@ -439,7 +439,7 @@ class Session(
         start_directory: StrPath | None = None,
         attach: bool = False,
         window_index: str = "",
-        window_shell: str | None = None,
+        window_shell: str | list[str] | None = None,
         environment: dict[str, str] | None = None,
         direction: WindowDirection | None = None,
         target_window: str | None = None,
@@ -459,7 +459,7 @@ class Session(
         window_index : str
             create the new window at the given index position. Default is empty
             string which will create the window in the next available position.
-        window_shell : str, optional
+        window_shell : str or list, optional
             execute a command on starting the window.  The window will close
             when the command exits.
 
@@ -547,8 +547,10 @@ class Session(
             # empty string for window_index will use the first one available
             window_args += (f"-t{self.session_id}:{window_index}",)
 
-        if window_shell:
+        if type(window_shell) is str:
             window_args += (window_shell,)
+        if type(window_shell) is list:
+            window_args += tuple(window_shell)
 
         cmd = self.cmd("new-window", *window_args, target=target)
 
